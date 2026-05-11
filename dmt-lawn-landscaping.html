@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DMT Lawn &amp; Landscaping | Boise Lawn Care &amp; Mower Tune-Up</title>
+  <meta name="description" content="Affordable lawn care in Boise, Idaho. Push mower tune-ups for $65 and weekly lawn mowing for $45/week. Call or text Dave: 208-918-7589." />
+  <meta name="keywords" content="Boise lawn mower repair, push mower tune up near me, weekly lawn mowing Boise, affordable lawn care Boise, lawn service Boise Idaho" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ─── DESIGN TOKENS ─────────────────────────────────────── */
+    :root, [data-theme="light"] {
+      --color-bg:             #f5f4f0;
+      --color-surface:        #faf9f6;
+      --color-surface-2:      #ffffff;
+      --color-surface-offset: #edeae4;
+      --color-divider:        #dcdad4;
+      --color-border:         oklch(0.3 0.01 80 / 0.12);
+
+      --color-text:           #1e1c17;
+      --color-text-muted:     #6b6963;
+      --color-text-faint:     #b0aea9;
+      --color-text-inverse:   #f9f8f4;
+
+      /* Green — primary brand */
+      --color-primary:        #2e6b2e;
+      --color-primary-hover:  #205220;
+      --color-primary-active: #143d14;
+      --color-primary-light:  #e8f2e8;
+
+      /* Orange — urgency accent */
+      --color-accent:         #c95f0a;
+      --color-accent-hover:   #a84908;
+      --color-accent-light:   #fdf0e6;
+
+      --font-display: 'Oswald', 'Arial Narrow', sans-serif;
+      --font-body: 'Work Sans', 'Helvetica Neue', sans-serif;
+
+      --text-xs:   clamp(0.75rem,  0.7rem  + 0.25vw, 0.875rem);
+      --text-sm:   clamp(0.875rem, 0.8rem  + 0.35vw, 1rem);
+      --text-base: clamp(1rem,     0.95rem + 0.25vw, 1.125rem);
+      --text-lg:   clamp(1.125rem, 1rem    + 0.75vw, 1.5rem);
+      --text-xl:   clamp(1.5rem,   1.2rem  + 1.25vw, 2.25rem);
+      --text-2xl:  clamp(2rem,     1.2rem  + 2.5vw,  3.5rem);
+      --text-hero: clamp(2.8rem,   1rem    + 6vw,    6.5rem);
+
+      --space-1: 0.25rem; --space-2: 0.5rem;  --space-3: 0.75rem;
+      --space-4: 1rem;    --space-5: 1.25rem; --space-6: 1.5rem;
+      --space-8: 2rem;    --space-10: 2.5rem; --space-12: 3rem;
+      --space-16: 4rem;   --space-20: 5rem;   --space-24: 6rem;
+
+      --radius-sm: 0.375rem; --radius-md: 0.5rem; --radius-lg: 0.75rem;
+      --radius-xl: 1rem; --radius-full: 9999px;
+
+      --shadow-sm: 0 1px 3px oklch(0.2 0.01 80 / 0.08);
+      --shadow-md: 0 4px 14px oklch(0.2 0.01 80 / 0.1);
+      --shadow-lg: 0 12px 36px oklch(0.2 0.01 80 / 0.14);
+
+      --transition: 180ms cubic-bezier(0.16, 1, 0.3, 1);
+      --content-narrow: 640px; --content-default: 920px; --content-wide: 1160px;
+    }
+
+    [data-theme="dark"] {
+      --color-bg:             #141310;
+      --color-surface:        #1a1916;
+      --color-surface-2:      #201f1c;
+      --color-surface-offset: #252320;
+      --color-divider:        #2e2d2a;
+      --color-border:         oklch(0.9 0 0 / 0.1);
+      --color-text:           #e8e6e1;
+      --color-text-muted:     #8a8882;
+      --color-text-faint:     #5a5956;
+      --color-text-inverse:   #1a1916;
+      --color-primary:        #5ca85c;
+      --color-primary-hover:  #4a9a4a;
+      --color-primary-active: #3a8c3a;
+      --color-primary-light:  #1a2e1a;
+      --color-accent:         #f08030;
+      --color-accent-hover:   #e06020;
+      --color-accent-light:   #2e1e0a;
+      --shadow-sm: 0 1px 3px oklch(0 0 0 / 0.25);
+      --shadow-md: 0 4px 14px oklch(0 0 0 / 0.35);
+      --shadow-lg: 0 12px 36px oklch(0 0 0 / 0.45);
+    }
+
+    /* ─── BASE ──────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html {
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      scroll-behavior: smooth;
+      scroll-padding-top: var(--space-16);
+    }
+    body {
+      min-height: 100dvh;
+      font-family: var(--font-body);
+      font-size: var(--text-base);
+      line-height: 1.65;
+      color: var(--color-text);
+      background-color: var(--color-bg);
+    }
+    img, picture, video { display: block; max-width: 100%; height: auto; }
+    ul[role="list"] { list-style: none; }
+    input, button, textarea, select { font: inherit; color: inherit; }
+    h1, h2, h3, h4, h5, h6 { text-wrap: balance; line-height: 1.15; }
+    p, li { text-wrap: pretty; }
+    button { cursor: pointer; background: none; border: none; }
+    a, button { transition: color var(--transition), background var(--transition), border-color var(--transition), box-shadow var(--transition), transform var(--transition); }
+    :focus-visible { outline: 2px solid var(--color-primary); outline-offset: 3px; border-radius: var(--radius-sm); }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+
+    /* ─── LAYOUT HELPERS ────────────────────────────────────── */
+    .container { max-width: var(--content-default); margin-inline: auto; padding-inline: var(--space-6); }
+    .container--wide { max-width: var(--content-wide); margin-inline: auto; padding-inline: var(--space-6); }
+    .container--narrow { max-width: var(--content-narrow); margin-inline: auto; padding-inline: var(--space-6); }
+    .section { padding-block: clamp(var(--space-12), 7vw, var(--space-24)); }
+
+    /* ─── SITE HEADER / NAV ─────────────────────────────────── */
+    .site-header {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--color-surface);
+      border-bottom: 1px solid var(--color-border);
+      box-shadow: var(--shadow-sm);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: var(--space-4);
+      padding-block: var(--space-3);
+      max-width: var(--content-wide); margin-inline: auto; padding-inline: var(--space-6);
+    }
+    .logo {
+      display: flex; align-items: center; gap: var(--space-3);
+      text-decoration: none; color: var(--color-text);
+    }
+    .logo-mark {
+      width: 40px; height: 40px; flex-shrink: 0;
+    }
+    .logo-text {
+      font-family: var(--font-display);
+      font-size: var(--text-lg);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      line-height: 1.1;
+    }
+    .logo-text span { display: block; font-size: var(--text-xs); font-weight: 400; color: var(--color-text-muted); letter-spacing: 0.05em; text-transform: uppercase; font-family: var(--font-body); }
+    .nav-cta {
+      display: flex; align-items: center; gap: var(--space-3);
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+      font-family: var(--font-body); font-size: var(--text-sm); font-weight: 600;
+      padding: var(--space-3) var(--space-5);
+      border-radius: var(--radius-full);
+      text-decoration: none; white-space: nowrap;
+      min-height: 44px;
+    }
+    .btn-primary {
+      background: var(--color-primary);
+      color: var(--color-text-inverse);
+    }
+    .btn-primary:hover { background: var(--color-primary-hover); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+    .btn-primary:active { background: var(--color-primary-active); transform: translateY(0); }
+    .btn-accent {
+      background: var(--color-accent);
+      color: #fff;
+    }
+    .btn-accent:hover { background: var(--color-accent-hover); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+    .btn-outline {
+      background: transparent;
+      color: var(--color-primary);
+      border: 2px solid var(--color-primary);
+    }
+    .btn-outline:hover { background: var(--color-primary-light); }
+    .btn-lg {
+      font-size: var(--text-base); font-weight: 700;
+      padding: var(--space-4) var(--space-8);
+      border-radius: var(--radius-full);
+      letter-spacing: 0.01em;
+    }
+    .btn-xl {
+      font-size: var(--text-lg); font-weight: 700;
+      padding: var(--space-5) var(--space-10);
+      border-radius: var(--radius-full);
+      letter-spacing: 0.01em;
+    }
+    .theme-toggle {
+      background: none; border: 1px solid var(--color-border); border-radius: var(--radius-full);
+      padding: var(--space-2); width: 40px; height: 40px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--color-text-muted);
+      transition: color var(--transition), background var(--transition);
+    }
+    .theme-toggle:hover { background: var(--color-surface-offset); color: var(--color-text); }
+
+    /* ─── HERO ──────────────────────────────────────────────── */
+    .hero {
+      position: relative; overflow: hidden;
+      background: var(--color-primary);
+      color: #fff;
+      padding-block: clamp(var(--space-16), 10vw, var(--space-24));
+      min-height: clamp(520px, 70vh, 780px);
+      display: flex; align-items: center;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1400&auto=format&fit=crop&q=70') center/cover no-repeat;
+      opacity: 0.18;
+      filter: saturate(0.8);
+    }
+    .hero-inner {
+      position: relative; z-index: 1;
+      max-width: var(--content-wide); margin-inline: auto; padding-inline: var(--space-6);
+      display: grid; gap: var(--space-8);
+      grid-template-columns: 1fr;
+    }
+    @media (min-width: 768px) {
+      .hero-inner { grid-template-columns: 1fr 1fr; align-items: center; }
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: var(--space-2);
+      background: oklch(from #fff l c h / 0.15);
+      border: 1px solid oklch(from #fff l c h / 0.3);
+      color: #fff;
+      font-size: var(--text-xs); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+      padding: var(--space-2) var(--space-4); border-radius: var(--radius-full);
+      margin-bottom: var(--space-4);
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: var(--text-hero);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      color: #fff;
+      text-shadow: 0 2px 20px oklch(0 0 0 / 0.3);
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: #ffd966;
+    }
+    .hero-sub {
+      font-size: var(--text-lg);
+      color: oklch(from #fff l c h / 0.88);
+      line-height: 1.5;
+      max-width: 52ch;
+      margin-top: var(--space-4);
+    }
+    .hero-ctas {
+      display: flex; flex-wrap: wrap; gap: var(--space-3);
+      margin-top: var(--space-6);
+    }
+    .hero-cta-primary {
+      background: #fff; color: var(--color-primary); font-family: var(--font-body);
+      font-size: var(--text-base); font-weight: 700;
+      padding: var(--space-4) var(--space-8); border-radius: var(--radius-full);
+      text-decoration: none; display: inline-flex; align-items: center; gap: var(--space-2);
+      box-shadow: 0 4px 20px oklch(0 0 0 / 0.25); min-height: 52px;
+      transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+    }
+    .hero-cta-primary:hover { background: #fffde6; transform: translateY(-2px); box-shadow: 0 8px 28px oklch(0 0 0 / 0.3); }
+    .hero-cta-secondary {
+      background: oklch(from #fff l c h / 0.12);
+      border: 2px solid oklch(from #fff l c h / 0.5);
+      color: #fff; font-family: var(--font-body);
+      font-size: var(--text-base); font-weight: 600;
+      padding: calc(var(--space-4) - 2px) var(--space-8);
+      border-radius: var(--radius-full);
+      text-decoration: none; display: inline-flex; align-items: center; gap: var(--space-2);
+      min-height: 52px;
+      transition: background var(--transition), transform var(--transition);
+    }
+    .hero-cta-secondary:hover { background: oklch(from #fff l c h / 0.22); transform: translateY(-1px); }
+    .hero-card {
+      background: var(--color-surface-2);
+      border-radius: var(--radius-xl);
+      padding: var(--space-6);
+      box-shadow: var(--shadow-lg);
+      color: var(--color-text);
+    }
+    .hero-card-title {
+      font-family: var(--font-display);
+      font-size: var(--text-xl); font-weight: 700;
+      color: var(--color-primary);
+      margin-bottom: var(--space-4);
+    }
+    .price-tag {
+      display: flex; align-items: baseline; gap: var(--space-2);
+      margin-bottom: var(--space-3);
+    }
+    .price-big {
+      font-family: var(--font-display);
+      font-size: var(--text-2xl); font-weight: 700;
+      color: var(--color-primary); line-height: 1;
+    }
+    .price-was {
+      font-size: var(--text-sm); color: var(--color-text-muted);
+      text-decoration: line-through;
+    }
+    .price-label {
+      font-size: var(--text-sm); color: var(--color-text-muted);
+    }
+    .hero-card ul { list-style: none; display: flex; flex-direction: column; gap: var(--space-2); margin-bottom: var(--space-5); }
+    .hero-card li {
+      display: flex; align-items: flex-start; gap: var(--space-2);
+      font-size: var(--text-sm); color: var(--color-text-muted);
+    }
+    .hero-card li .check { color: var(--color-primary); flex-shrink: 0; margin-top: 3px; }
+    .deadline-pill {
+      display: inline-flex; align-items: center; gap: var(--space-2);
+      background: var(--color-accent-light);
+      border: 1px solid oklch(from var(--color-accent) l c h / 0.25);
+      color: var(--color-accent);
+      font-size: var(--text-xs); font-weight: 600;
+      padding: var(--space-2) var(--space-3); border-radius: var(--radius-full);
+      margin-bottom: var(--space-4);
+    }
+
+    /* ─── TRUST BAR ─────────────────────────────────────────── */
+    .trust-bar {
+      background: var(--color-surface-offset);
+      border-bottom: 1px solid var(--color-divider);
+      padding-block: var(--space-4);
+    }
+    .trust-bar-inner {
+      max-width: var(--content-wide); margin-inline: auto; padding-inline: var(--space-6);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+      gap: var(--space-6);
+    }
+    .trust-item {
+      display: flex; align-items: center; gap: var(--space-2);
+      font-size: var(--text-sm); color: var(--color-text-muted); font-weight: 500;
+    }
+    .trust-icon { color: var(--color-primary); }
+
+    /* ─── SECTION LABELS ────────────────────────────────────── */
+    .section-label {
+      display: inline-block;
+      font-size: var(--text-xs); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--color-primary);
+      margin-bottom: var(--space-3);
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: var(--text-2xl); font-weight: 700;
+      line-height: 1.1;
+      color: var(--color-text);
+      margin-bottom: var(--space-4);
+    }
+    .section-subtitle {
+      font-size: var(--text-lg);
+      color: var(--color-text-muted);
+      max-width: 56ch;
+      line-height: 1.5;
+    }
+
+    /* ─── TUNE-UP SECTION ───────────────────────────────────── */
+    .tuneup-section { background: var(--color-surface); }
+    .tuneup-grid {
+      display: grid; gap: var(--space-10);
+    }
+    @media (min-width: 768px) {
+      .tuneup-grid { grid-template-columns: 1fr 1fr; align-items: start; }
+    }
+    .tuneup-includes {
+      background: var(--color-surface-2);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-xl);
+      padding: var(--space-8);
+      box-shadow: var(--shadow-md);
+    }
+    .tuneup-includes h3 {
+      font-family: var(--font-display);
+      font-size: var(--text-xl); font-weight: 700;
+      color: var(--color-primary); margin-bottom: var(--space-5);
+    }
+    .includes-list { list-style: none; display: flex; flex-direction: column; gap: var(--space-3); }
+    .includes-list li {
+      display: flex; align-items: flex-start; gap: var(--space-3);
+      font-size: var(--text-base); color: var(--color-text);
+    }
+    .includes-list li .icon-wrap {
+      width: 28px; height: 28px; flex-shrink: 0;
+      background: var(--color-primary-light);
+      border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--color-primary); margin-top: 2px;
+    }
+    .includes-list strong { display: block; }
+    .includes-list .item-desc { font-size: var(--text-sm); color: var(--color-text-muted); }
+    .turnaround-badge {
+      display: flex; align-items: center; gap: var(--space-3);
+      background: var(--color-primary-light);
+      border-radius: var(--radius-lg);
+      padding: var(--space-4) var(--space-5);
+      margin-top: var(--space-6);
+    }
+    .turnaround-badge .badge-icon { color: var(--color-primary); flex-shrink: 0; }
+    .turnaround-badge strong { color: var(--color-primary); font-size: var(--text-base); }
+    .turnaround-badge p { font-size: var(--text-sm); color: var(--color-text-muted); }
+
+    .tuneup-cta-card {
+      display: flex; flex-direction: column; gap: var(--space-6);
+    }
+    .price-display {
+      background: var(--color-primary);
+      color: #fff;
+      border-radius: var(--radius-xl);
+      padding: var(--space-8);
+      text-align: center;
+    }
+    .price-display .price-now {
+      font-family: var(--font-display);
+      font-size: clamp(3.5rem, 8vw, 6rem);
+      font-weight: 700; line-height: 1;
+    }
+    .price-display .price-was-label {
+      font-size: var(--text-base); opacity: 0.8; margin-top: var(--space-1);
+    }
+    .price-display .price-was-label s { opacity: 0.7; }
+    .price-display p {
+      font-size: var(--text-sm); opacity: 0.85; margin-top: var(--space-2); line-height: 1.4;
+    }
+    .deadline-card {
+      background: var(--color-accent-light);
+      border: 1px solid oklch(from var(--color-accent) l c h / 0.3);
+      border-radius: var(--radius-xl);
+      padding: var(--space-5) var(--space-6);
+    }
+    .deadline-card h4 {
+      font-family: var(--font-display);
+      font-size: var(--text-lg); font-weight: 700;
+      color: var(--color-accent); margin-bottom: var(--space-2);
+      display: flex; align-items: center; gap: var(--space-2);
+    }
+    .deadline-card p { font-size: var(--text-sm); color: var(--color-text); line-height: 1.5; }
+    .push-only-note {
+      font-size: var(--text-xs); color: var(--color-text-faint); text-align: center; margin-top: var(--space-2);
+      font-style: italic;
+    }
+
+    /* ─── MOWING SECTION ────────────────────────────────────── */
+    .mowing-section { background: var(--color-bg); }
+    .mowing-grid {
+      display: grid; gap: var(--space-10);
+    }
+    @media (min-width: 768px) {
+      .mowing-grid { grid-template-columns: 1fr 1fr; align-items: center; }
+    }
+    .mowing-visual {
+      border-radius: var(--radius-xl); overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      aspect-ratio: 4/3;
+    }
+    .mowing-visual img {
+      width: 100%; height: 100%; object-fit: cover;
+    }
+    .perks-list { list-style: none; display: flex; flex-direction: column; gap: var(--space-4); margin-block: var(--space-6); }
+    .perks-list li {
+      display: flex; align-items: flex-start; gap: var(--space-3);
+      font-size: var(--text-base);
+    }
+    .perks-list .perk-icon {
+      width: 32px; height: 32px; flex-shrink: 0;
+      background: var(--color-primary-light);
+      border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--color-primary); margin-top: 2px;
+    }
+    .perks-list strong { display: block; }
+    .perks-list .perk-desc { font-size: var(--text-sm); color: var(--color-text-muted); line-height: 1.4; }
+    .mowing-price-inline {
+      display: inline-flex; align-items: baseline; gap: var(--space-2);
+      margin-bottom: var(--space-6);
+    }
+    .mowing-price-inline .big { font-family: var(--font-display); font-size: var(--text-2xl); font-weight: 700; color: var(--color-primary); }
+    .mowing-price-inline .per { font-size: var(--text-base); color: var(--color-text-muted); }
+
+    /* ─── ABOUT DAVE ────────────────────────────────────────── */
+    .about-section {
+      background: var(--color-surface);
+      border-top: 1px solid var(--color-divider);
+      border-bottom: 1px solid var(--color-divider);
+    }
+    .about-grid {
+      display: grid; gap: var(--space-10);
+      align-items: center;
+    }
+    @media (min-width: 768px) {
+      .about-grid { grid-template-columns: 280px 1fr; }
+    }
+    .dave-card {
+      background: var(--color-surface-2);
+      border-radius: var(--radius-xl);
+      padding: var(--space-8);
+      text-align: center;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--color-border);
+    }
+    .dave-avatar {
+      width: 96px; height: 96px;
+      border-radius: var(--radius-full);
+      background: var(--color-primary-light);
+      border: 3px solid var(--color-primary);
+      margin: 0 auto var(--space-4);
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .dave-avatar svg { color: var(--color-primary); }
+    .dave-card h3 {
+      font-family: var(--font-display);
+      font-size: var(--text-xl); font-weight: 700;
+      color: var(--color-text); margin-bottom: var(--space-1);
+    }
+    .dave-card .dave-title { font-size: var(--text-sm); color: var(--color-text-muted); }
+    .dave-card .dave-phone {
+      display: inline-flex; align-items: center; gap: var(--space-2);
+      margin-top: var(--space-4);
+      font-size: var(--text-base); font-weight: 700; color: var(--color-primary);
+      text-decoration: none;
+    }
+    .dave-card .dave-phone:hover { color: var(--color-primary-hover); }
+    .values-list { list-style: none; display: flex; flex-direction: column; gap: var(--space-5); }
+    .values-list li {
+      display: flex; align-items: flex-start; gap: var(--space-3);
+    }
+    .values-list .val-icon {
+      flex-shrink: 0; width: 24px; color: var(--color-primary); margin-top: 3px;
+    }
+    .values-list strong { display: block; font-size: var(--text-base); }
+    .values-list p { font-size: var(--text-sm); color: var(--color-text-muted); line-height: 1.5; }
+    .quote-block {
+      background: var(--color-primary-light);
+      border-left: 3px solid var(--color-primary);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      padding: var(--space-5) var(--space-6);
+      margin-top: var(--space-6);
+      font-size: var(--text-base);
+      font-style: italic;
+      color: var(--color-text);
+      line-height: 1.6;
+    }
+    .quote-block cite {
+      display: block; font-style: normal; font-size: var(--text-sm);
+      color: var(--color-text-muted); margin-top: var(--space-3); font-weight: 600;
+    }
+
+    /* ─── SERVICES SUMMARY ──────────────────────────────────── */
+    .summary-section { background: var(--color-bg); }
+    .services-cards {
+      display: grid; gap: var(--space-6);
+    }
+    @media (min-width: 600px) {
+      .services-cards { grid-template-columns: 1fr 1fr; }
+    }
+    .service-card {
+      background: var(--color-surface-2);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-xl);
+      padding: var(--space-8);
+      box-shadow: var(--shadow-sm);
+      display: flex; flex-direction: column; gap: var(--space-4);
+      transition: box-shadow var(--transition), transform var(--transition);
+    }
+    .service-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-2px); }
+    .service-card.featured {
+      border-color: var(--color-primary);
+      border-width: 2px;
+    }
+    .service-card-icon {
+      width: 48px; height: 48px;
+      background: var(--color-primary-light);
+      border-radius: var(--radius-lg);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--color-primary);
+    }
+    .service-card h3 {
+      font-family: var(--font-display);
+      font-size: var(--text-xl); font-weight: 700; color: var(--color-text);
+    }
+    .service-card .card-price {
+      font-family: var(--font-display);
+      font-size: var(--text-2xl); font-weight: 700; color: var(--color-primary);
+    }
+    .service-card .card-price span { font-size: var(--text-sm); color: var(--color-text-muted); font-family: var(--font-body); font-weight: 400; }
+    .service-card p { font-size: var(--text-sm); color: var(--color-text-muted); line-height: 1.5; }
+    .service-card .card-detail { font-size: var(--text-xs); color: var(--color-text-faint); }
+
+    /* ─── URGENCY SECTION ───────────────────────────────────── */
+    .urgency-section {
+      background: linear-gradient(135deg, #1a3d1a 0%, #2e6b2e 60%, #1e4d1e 100%);
+      color: #fff;
+      padding-block: clamp(var(--space-12), 7vw, var(--space-20));
+    }
+    .urgency-inner {
+      max-width: var(--content-default); margin-inline: auto; padding-inline: var(--space-6);
+      text-align: center;
+    }
+    .urgency-inner .section-label { color: #ffd966; }
+    .urgency-inner .section-title { color: #fff; }
+    .urgency-inner .section-subtitle { color: oklch(from #fff l c h / 0.8); }
+    .urgency-cards {
+      display: grid; gap: var(--space-5); margin-top: var(--space-10);
+    }
+    @media (min-width: 600px) {
+      .urgency-cards { grid-template-columns: 1fr 1fr; }
+    }
+    .urgency-card {
+      background: oklch(from #fff l c h / 0.1);
+      border: 1px solid oklch(from #fff l c h / 0.2);
+      border-radius: var(--radius-xl);
+      padding: var(--space-6);
+      text-align: left;
+    }
+    .urgency-card h4 {
+      font-family: var(--font-display);
+      font-size: var(--text-lg); font-weight: 700;
+      color: #ffd966; margin-bottom: var(--space-2);
+      display: flex; align-items: center; gap: var(--space-2);
+    }
+    .urgency-card p { font-size: var(--text-sm); color: oklch(from #fff l c h / 0.8); line-height: 1.6; }
+    .urgency-cta { margin-top: var(--space-10); }
+
+    /* ─── FINAL CTA ─────────────────────────────────────────── */
+    .final-cta-section { background: var(--color-surface); }
+    .final-cta-inner {
+      max-width: 640px; margin-inline: auto; padding-inline: var(--space-6);
+      text-align: center;
+    }
+    .phone-big {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 7vw, 4.5rem);
+      font-weight: 700;
+      color: var(--color-primary);
+      text-decoration: none;
+      letter-spacing: -0.01em;
+      display: block; margin-bottom: var(--space-2);
+      transition: color var(--transition);
+    }
+    .phone-big:hover { color: var(--color-primary-hover); }
+    .phone-note { font-size: var(--text-sm); color: var(--color-text-muted); margin-bottom: var(--space-8); }
+
+    /* ─── CONTACT FORM ──────────────────────────────────────── */
+    .contact-form {
+      background: var(--color-surface-2);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-xl);
+      padding: var(--space-8);
+      box-shadow: var(--shadow-md);
+      text-align: left;
+    }
+    .contact-form h3 {
+      font-family: var(--font-display);
+      font-size: var(--text-xl); font-weight: 700;
+      color: var(--color-text); margin-bottom: var(--space-6);
+      text-align: center;
+    }
+    .form-row { display: grid; gap: var(--space-4); margin-bottom: var(--space-4); }
+    @media (min-width: 480px) { .form-row.two-col { grid-template-columns: 1fr 1fr; } }
+    .form-group { display: flex; flex-direction: column; gap: var(--space-2); }
+    .form-group label {
+      font-size: var(--text-sm); font-weight: 600; color: var(--color-text);
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: var(--space-3) var(--space-4);
+      background: var(--color-bg);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      font-size: var(--text-base);
+      color: var(--color-text);
+      transition: border-color var(--transition), box-shadow var(--transition);
+      min-height: 44px;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 3px oklch(from var(--color-primary) l c h / 0.15);
+    }
+    .form-group textarea { min-height: 100px; resize: vertical; }
+    .form-submit { width: 100%; margin-top: var(--space-2); }
+    .form-success {
+      display: none; text-align: center; padding: var(--space-6);
+      color: var(--color-primary); font-weight: 600; font-size: var(--text-base);
+    }
+
+    /* ─── FOOTER ────────────────────────────────────────────── */
+    .site-footer {
+      background: var(--color-text);
+      color: var(--color-text-inverse);
+      padding-block: var(--space-8);
+    }
+    .footer-inner {
+      max-width: var(--content-wide); margin-inline: auto; padding-inline: var(--space-6);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: var(--space-4);
+    }
+    .footer-brand {
+      display: flex; align-items: center; gap: var(--space-3);
+    }
+    .footer-logo-text {
+      font-family: var(--font-display);
+      font-size: var(--text-lg); font-weight: 700;
+      color: var(--color-text-inverse);
+    }
+    .footer-logo-text span {
+      display: block; font-size: var(--text-xs); color: oklch(from #fff l c h / 0.5);
+      font-family: var(--font-body); font-weight: 400;
+    }
+    .footer-seo {
+      font-size: var(--text-xs); color: oklch(from #fff l c h / 0.35);
+      max-width: 56ch; line-height: 1.5;
+    }
+    .footer-copy {
+      font-size: var(--text-xs); color: oklch(from #fff l c h / 0.45); width: 100%;
+      margin-top: var(--space-4);
+      border-top: 1px solid oklch(from #fff l c h / 0.1);
+      padding-top: var(--space-4);
+    }
+
+    /* ─── UTILITY ───────────────────────────────────────────── */
+    .text-center { text-align: center; }
+    .mt-2 { margin-top: var(--space-2); }
+    .mt-4 { margin-top: var(--space-4); }
+    .mt-6 { margin-top: var(--space-6); }
+    .mt-8 { margin-top: var(--space-8); }
+    .mb-4 { margin-bottom: var(--space-4); }
+    .mb-6 { margin-bottom: var(--space-6); }
+
+    /* ─── STICKY MOBILE CTA ─────────────────────────────────── */
+    .sticky-cta {
+      display: none;
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
+      background: var(--color-surface-2);
+      border-top: 1px solid var(--color-border);
+      padding: var(--space-3) var(--space-4);
+      box-shadow: 0 -4px 20px oklch(0 0 0 / 0.15);
+    }
+    .sticky-cta a {
+      display: flex; align-items: center; justify-content: center; gap: var(--space-2);
+      width: 100%;
+      background: var(--color-primary); color: #fff;
+      font-size: var(--text-base); font-weight: 700;
+      padding: var(--space-4); border-radius: var(--radius-full);
+      text-decoration: none; min-height: 52px;
+      transition: background var(--transition);
+    }
+    .sticky-cta a:hover { background: var(--color-primary-hover); }
+    @media (max-width: 600px) { .sticky-cta { display: block; } body { padding-bottom: 80px; } }
+  </style>
+</head>
+<body>
+
+<!-- Skip link -->
+<a href="#main" class="sr-only" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0">Skip to main content</a>
+
+<!-- ─── HEADER ─────────────────────────────────────────────── -->
+<header class="site-header" role="banner">
+  <div class="nav-inner">
+    <a href="#" class="logo" aria-label="DMT Lawn &amp; Landscaping home">
+      <!-- SVG Logo Mark -->
+      <svg class="logo-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <circle cx="20" cy="20" r="20" fill="var(--color-primary)"/>
+        <!-- Lawn mower blade silhouette -->
+        <path d="M8 26 Q20 12 32 26" stroke="#fff" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+        <!-- Grass blades -->
+        <path d="M12 26 L12 20" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+        <path d="M17 26 L16 18" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+        <path d="M22 26 L22 17" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M27 26 L28 19" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+        <!-- Ground line -->
+        <line x1="7" y1="26.5" x2="33" y2="26.5" stroke="#ffd966" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <div class="logo-text">
+        DMT Lawn
+        <span>Boise, Idaho</span>
+      </div>
+    </a>
+
+    <div class="nav-cta">
+      <button class="theme-toggle" data-theme-toggle aria-label="Switch to dark mode">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <a href="tel:2089187589" class="btn btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        208-918-7589
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ─── HERO ───────────────────────────────────────────────── -->
+<section class="hero" aria-label="Hero">
+  <div class="hero-inner">
+
+    <!-- Left: Headline + CTAs -->
+    <div>
+      <div class="hero-badge">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="10"/></svg>
+        Serving Boise &amp; Treasure Valley
+      </div>
+      <h1>Your Lawn Won't Mow Itself — <em>And Neither Will a Dead Mower.</em></h1>
+      <p class="hero-sub">Get your push mower running like new for just <strong>$65</strong>, or skip the hassle entirely with professional <strong>weekly mowing for $45</strong>. Dave's on it.</p>
+      <div class="hero-ctas">
+        <a href="tel:2089187589" class="hero-cta-primary">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Call or Text Dave: 208-918-7589
+        </a>
+        <a href="#contact" class="hero-cta-secondary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          Send a Quick Message
+        </a>
+      </div>
+    </div>
+
+    <!-- Right: Quick summary card -->
+    <div class="hero-card">
+      <div class="deadline-pill">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        Tune-Up Special Ends June 15th
+      </div>
+      <p class="hero-card-title">Mower Tune-Up</p>
+      <div class="price-tag">
+        <span class="price-big">$65</span>
+        <span class="price-was">$75</span>
+        <span class="price-label">one-time</span>
+      </div>
+      <ul>
+        <li><span class="check">✓</span> Blade sharpened razor-sharp</li>
+        <li><span class="check">✓</span> Fresh oil &amp; new air filter</li>
+        <li><span class="check">✓</span> Spark plug cleaned/replaced</li>
+        <li><span class="check">✓</span> Cables, belts &amp; drive inspected</li>
+        <li><span class="check">✓</span> Fresh fuel added + full detail</li>
+        <li><span class="check">✓</span> Ready in 2–3 business days</li>
+      </ul>
+
+      <div style="border-top:1px solid var(--color-border); padding-top:var(--space-4); margin-top:var(--space-2);">
+        <p class="hero-card-title" style="font-size:var(--text-lg);">Weekly Mowing</p>
+        <div class="price-tag" style="margin-top:var(--space-2);">
+          <span class="price-big">$45</span>
+          <span class="price-label">per visit</span>
+        </div>
+        <ul>
+          <li><span class="check">✓</span> Residential yards, Boise area</li>
+          <li><span class="check">✓</span> Consistent, reliable, every week</li>
+          <li><span class="check">✓</span> Limited spots available</li>
+        </ul>
+      </div>
+
+      <a href="tel:2089187589" class="btn btn-primary btn-lg" style="margin-top:var(--space-5);width:100%;justify-content:center;">
+        Book Now — 208-918-7589
+      </a>
+      <p class="push-only-note">Push mowers only · No riding mowers</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── TRUST BAR ──────────────────────────────────────────── -->
+<div class="trust-bar" role="complementary" aria-label="Key trust signals">
+  <div class="trust-bar-inner">
+    <div class="trust-item">
+      <svg class="trust-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+      Fast 2–3 Day Turnaround
+    </div>
+    <div class="trust-item">
+      <svg class="trust-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      Honest Flat Pricing
+    </div>
+    <div class="trust-item">
+      <svg class="trust-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      Local Boise Guy
+    </div>
+    <div class="trust-item">
+      <svg class="trust-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      Text Dave Directly
+    </div>
+  </div>
+</div>
+
+<!-- ─── TUNE-UP SECTION ────────────────────────────────────── -->
+<section class="tuneup-section section" id="tuneup" aria-labelledby="tuneup-heading">
+  <div class="container">
+    <div class="tuneup-grid">
+
+      <!-- Includes list -->
+      <div class="tuneup-includes">
+        <p class="section-label">Boise Lawn Mower Repair</p>
+        <h2 id="tuneup-heading" class="section-title">Push Mower Tune-Up — Everything Included</h2>
+        <p style="color:var(--color-text-muted);font-size:var(--text-base);margin-bottom:var(--space-6);">
+          Every shop in the valley is backed up. Dave turns yours around in 2–3 days and sends it home looking brand new. No partial jobs. Every item below is done on every mower, every time.
+        </p>
+        <ul class="includes-list" role="list">
+          <li>
+            <div class="icon-wrap" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </div>
+            <div>
+              <strong>Blade Sharpened to a Razor Edge</strong>
+              <span class="item-desc">A dull blade tears grass and invites disease. A sharp blade cuts clean for a healthier, better-looking lawn.</span>
+            </div>
+          </li>
+          <li>
+            <div class="icon-wrap" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2v20M2 12h20"/></svg>
+            </div>
+            <div>
+              <strong>Fresh Oil Change</strong>
+              <span class="item-desc">Old oil breaks down and wears out your engine. Fresh oil keeps things running smooth all season.</span>
+            </div>
+          </li>
+          <li>
+            <div class="icon-wrap" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+            </div>
+            <div>
+              <strong>New Air Filter</strong>
+              <span class="item-desc">A clogged filter chokes the engine and kills fuel efficiency. New filter means strong starts and clean running.</span>
+            </div>
+          </li>
+          <li>
+            <div class="icon-wrap" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </div>
+            <div>
+              <strong>Spark Plug Cleaned or Replaced</strong>
+              <span class="item-desc">A fouled plug means hard starts and rough running. Dave checks it — cleans if good, replaces if it needs it.</span>
+            </div>
+          </li>
+          <li>
+            <div class="icon-wrap" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
+            </div>
+            <div>
+              <strong>Cables, Belts &amp; Drive System Inspected, Adjusted &amp; Lubed</strong>
+              <span class="item-desc">Frayed cables and worn belts cause breakdowns mid-mow. Dave finds problems before they strand you.</span>
+            </div>
+          </li>
+          <li>
+            <div class="icon-wrap" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 3h18v18H3z"/><path d="M3 9h18M9 3v18"/></svg>
+            </div>
+            <div>
+              <strong>Fresh Fuel Added</strong>
+              <span class="item-desc">Old gas sitting over winter gums up carburetors. Dave flushes it and adds fresh fuel so it fires right up.</span>
+            </div>
+          </li>
+          <li>
+            <div class="icon-wrap" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/></svg>
+            </div>
+            <div>
+              <strong>Full Wash &amp; Detail</strong>
+              <span class="item-desc">Every mower gets cleaned up inside and out. It comes back looking like it just rolled off the showroom floor.</span>
+            </div>
+          </li>
+        </ul>
+
+        <div class="turnaround-badge">
+          <svg class="badge-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <div>
+            <strong>Ready in 2–3 Business Days</strong>
+            <p>No weeks-long waitlist. Drop it off and it comes back fast.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA column -->
+      <div class="tuneup-cta-card">
+        <div class="price-display" role="region" aria-label="Tune-up pricing">
+          <div style="font-size:var(--text-sm);opacity:0.8;margin-bottom:var(--space-2);letter-spacing:0.05em;text-transform:uppercase;font-weight:600;">Limited Time Price</div>
+          <div class="price-now">$65</div>
+          <div class="price-was-label">Regular price: <s>$75</s></div>
+          <p>Save $10 — but only through June 15th.</p>
+        </div>
+
+        <div class="deadline-card">
+          <h4>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            June 15th Deadline
+          </h4>
+          <p>After June 15th, the tune-up price goes back to $75. Book now to lock in the $65 rate. Spring slots are filling fast — once Dave's schedule is full, you're in line.</p>
+        </div>
+
+        <a href="tel:2089187589" class="btn btn-accent btn-xl" style="width:100%;justify-content:center;text-align:center;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Book Tune-Up — 208-918-7589
+        </a>
+        <p class="push-only-note">Push mowers only · No riding mowers at this time</p>
+
+        <div style="background:var(--color-surface-2);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--space-4) var(--space-5);">
+          <p style="font-size:var(--text-sm);color:var(--color-text-muted);line-height:1.5;">
+            <strong style="color:var(--color-text);">How it works:</strong> Text Dave your name and address, drop off your mower, pick it up in 2–3 days running better than ever. That's it.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── WEEKLY MOWING SECTION ──────────────────────────────── -->
+<section class="mowing-section section" id="mowing" aria-labelledby="mowing-heading">
+  <div class="container">
+    <div class="mowing-grid">
+
+      <!-- Visual -->
+      <div class="mowing-visual">
+        <img
+          src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=800&auto=format&fit=crop&q=75"
+          alt="Freshly mowed green lawn with sharp stripes in a Boise residential yard"
+          width="800" height="600" loading="lazy"
+        />
+      </div>
+
+      <!-- Content -->
+      <div>
+        <p class="section-label">Weekly Lawn Mowing Boise</p>
+        <h2 id="mowing-heading" class="section-title">Consistent Mowing. $45 a Week. Done.</h2>
+
+        <div class="mowing-price-inline">
+          <span class="big">$45</span>
+          <span class="per">/ per visit · residential Boise yards</span>
+        </div>
+
+        <p style="color:var(--color-text-muted);margin-bottom:var(--space-4);max-width:52ch;">
+          You've got a life. Spending every Saturday pushing a mower around in the Boise heat shouldn't be part of it. Dave shows up every week, keeps your yard sharp, and you don't have to think about it.
+        </p>
+
+        <ul class="perks-list" role="list">
+          <li>
+            <div class="perk-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div>
+              <strong>Reliable — Every Single Week</strong>
+              <span class="perk-desc">Dave shows up when he says he will. No ghosting, no last-minute cancellations, no excuses.</span>
+            </div>
+          </li>
+          <li>
+            <div class="perk-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div>
+              <strong>Consistent Results, No Hassle</strong>
+              <span class="perk-desc">Same quality cut, same schedule, same price. No contracts, no surprises, no upsell pressure.</span>
+            </div>
+          </li>
+          <li>
+            <div class="perk-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            </div>
+            <div>
+              <strong>Flat $45 — No Hidden Fees</strong>
+              <span class="perk-desc">$45 is $45. No travel surcharges, no service minimums, no fine print.</span>
+            </div>
+          </li>
+          <li>
+            <div class="perk-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            </div>
+            <div>
+              <strong>Perfect for Busy Boise Homeowners</strong>
+              <span class="perk-desc">Families, professionals, anyone who'd rather spend Saturday doing literally anything else. Dave's got the yard.</span>
+            </div>
+          </li>
+        </ul>
+
+        <a href="tel:2089187589" class="btn btn-primary btn-lg" style="justify-content:center;gap:var(--space-2);">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Claim Your Weekly Spot — 208-918-7589
+        </a>
+        <p style="font-size:var(--text-xs);color:var(--color-text-faint);margin-top:var(--space-2);">Limited spots available for the season</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── ABOUT DAVE ──────────────────────────────────────────── -->
+<section class="about-section section" id="about" aria-labelledby="about-heading">
+  <div class="container">
+    <div class="about-grid">
+
+      <!-- Dave card -->
+      <div class="dave-card">
+        <div class="dave-avatar" aria-hidden="true">
+          <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+        </div>
+        <h3>Dave</h3>
+        <p class="dave-title">Owner, DMT Lawn &amp; Landscaping</p>
+        <p style="font-size:var(--text-sm);color:var(--color-text-muted);margin-top:var(--space-3);line-height:1.5;">Boise local. Straight shooter. Been keeping Treasure Valley yards in shape so homeowners don't have to.</p>
+        <a href="tel:2089187589" class="dave-phone">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          208-918-7589
+        </a>
+      </div>
+
+      <!-- Values -->
+      <div>
+        <p class="section-label">Why DMT Lawn &amp; Landscaping</p>
+        <h2 id="about-heading" class="section-title">Affordable Lawn Care Boise Homeowners Can Count On</h2>
+        <ul class="values-list" role="list">
+          <li>
+            <svg class="val-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            <div>
+              <strong>He picks up the phone</strong>
+              <p>Text Dave, he texts back. No call centers, no automated systems, no waiting three days for a reply.</p>
+            </div>
+          </li>
+          <li>
+            <svg class="val-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            <div>
+              <strong>The price he quotes is the price you pay</strong>
+              <p>No hidden fees discovered at pickup. No inflated estimates. Just the simple price you agreed to.</p>
+            </div>
+          </li>
+          <li>
+            <svg class="val-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            <div>
+              <strong>He shows up on time</strong>
+              <p>For mowing and tune-ups alike — Dave doesn't leave you guessing. If there's ever a delay, he'll let you know.</p>
+            </div>
+          </li>
+          <li>
+            <svg class="val-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            <div>
+              <strong>He knows Boise yards</strong>
+              <p>Local climate, local soil, local challenges. Dave understands what it takes to keep Treasure Valley lawns looking right.</p>
+            </div>
+          </li>
+        </ul>
+
+        <blockquote class="quote-block">
+          "I keep it simple and affordable so you don't have to worry about your lawn — that's the whole idea."
+          <cite>— Dave, DMT Lawn &amp; Landscaping, Boise Idaho</cite>
+        </blockquote>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SERVICES SUMMARY ────────────────────────────────────── -->
+<section class="summary-section section" id="services" aria-labelledby="services-heading">
+  <div class="container">
+    <div class="text-center mb-6">
+      <p class="section-label">Services</p>
+      <h2 id="services-heading" class="section-title">Two Simple Services. Built for Boise.</h2>
+    </div>
+    <div class="services-cards">
+
+      <div class="service-card">
+        <div class="service-card-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
+        </div>
+        <div>
+          <h3>Push Mower Tune-Up</h3>
+          <p class="card-price">$65 <span>one-time (reg. $75)</span></p>
+        </div>
+        <p>Blade sharpened, oil changed, filter replaced, spark plug serviced, cables/belts adjusted, fresh fuel, full detail. Push mowers only — no riding mowers.</p>
+        <p class="card-detail">⏱ 2–3 day turnaround &nbsp;·&nbsp; ⚠️ Special ends June 15th</p>
+        <a href="tel:2089187589" class="btn btn-accent btn-lg" style="width:100%;justify-content:center;">
+          Book Tune-Up → 208-918-7589
+        </a>
+      </div>
+
+      <div class="service-card featured">
+        <div class="service-card-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <div>
+          <h3>Weekly Lawn Mowing</h3>
+          <p class="card-price">$45 <span>per week</span></p>
+        </div>
+        <p>Reliable, professional mowing every week for residential yards throughout the Boise area. Show up, get it done, no contracts, no surprises.</p>
+        <p class="card-detail">📅 Weekly schedule &nbsp;·&nbsp; 🚨 Limited spots available</p>
+        <a href="tel:2089187589" class="btn btn-primary btn-lg" style="width:100%;justify-content:center;">
+          Reserve Mowing Spot → 208-918-7589
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── URGENCY SECTION ────────────────────────────────────── -->
+<section class="urgency-section" id="urgency" aria-labelledby="urgency-heading">
+  <div class="urgency-inner">
+    <p class="section-label">⚠️ Don't Wait</p>
+    <h2 id="urgency-heading" class="section-title">Spring Rush Is Here. Spots Are Going Fast.</h2>
+    <p class="section-subtitle" style="margin-inline:auto;margin-top:var(--space-3);">
+      Every lawn service in Boise gets slammed starting in May. Dave only takes on what he can handle well — and the schedule fills up quick.
+    </p>
+
+    <div class="urgency-cards">
+      <div class="urgency-card">
+        <h4>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          Tune-Up Special Ends June 15th
+        </h4>
+        <p>The $65 tune-up deal runs through June 15th only. After that, it goes back to the regular $75 price. Book before the deadline and save $10 — but more importantly, get your mower back in 2–3 days instead of weeks.</p>
+      </div>
+      <div class="urgency-card">
+        <h4>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Weekly Mowing Spots Are Limited
+        </h4>
+        <p>Dave's weekly schedule is first-come, first-served. Once it's full, it's full — no waitlist, no exceptions. If you want consistent, reliable mowing this season, now's the time to lock in your spot.</p>
+      </div>
+    </div>
+
+    <div class="urgency-cta">
+      <a href="tel:2089187589" class="hero-cta-primary" style="display:inline-flex;margin-inline:auto;font-size:var(--text-lg);padding:var(--space-5) var(--space-10);">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        Call or Text Before Your Spot Is Gone: 208-918-7589
+      </a>
+      <p style="margin-top:var(--space-3);font-size:var(--text-sm);color:oklch(from #fff l c h / 0.6);">Dave responds fast. Text preferred.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FINAL CTA + CONTACT FORM ───────────────────────────── -->
+<section class="final-cta-section section" id="contact" aria-labelledby="contact-heading">
+  <div class="final-cta-inner">
+    <p class="section-label">Ready? Let's Go.</p>
+    <h2 id="contact-heading" class="section-title">One Call. One Text. Lawn Sorted.</h2>
+    <p style="color:var(--color-text-muted);font-size:var(--text-base);margin-bottom:var(--space-6);max-width:48ch;margin-inline:auto;">
+      No call centers. No forms you have to wait three days to hear back on. Text Dave directly — he replies fast.
+    </p>
+
+    <a href="tel:2089187589" class="phone-big">208-918-7589</a>
+    <p class="phone-note">📲 Text preferred — Dave replies quickly</p>
+
+    <!-- Contact Form -->
+    <div class="contact-form" role="region" aria-label="Contact Dave">
+      <h3>Or Drop Dave a Quick Note</h3>
+      <form id="contactForm" novalidate>
+        <div class="form-row two-col">
+          <div class="form-group">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" name="name" placeholder="John Smith" autocomplete="name" required />
+          </div>
+          <div class="form-group">
+            <label for="phone">Your Phone / Text</label>
+            <input type="tel" id="phone" name="phone" placeholder="(208) 555-0100" autocomplete="tel" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="address">Neighborhood or Address</label>
+            <input type="text" id="address" name="address" placeholder="Eagle, Meridian, Nampa, Boise..." autocomplete="street-address" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="service">Service Needed</label>
+            <select id="service" name="service" required>
+              <option value="" disabled selected>Select a service...</option>
+              <option value="tuneup">Push Mower Tune-Up ($65)</option>
+              <option value="mowing">Weekly Lawn Mowing ($45/week)</option>
+              <option value="both">Both Services</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="message">Anything else Dave should know?</label>
+            <textarea id="message" name="message" placeholder="Mower make/model, yard size, timing, questions..." rows="3"></textarea>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg form-submit">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          Send Message to Dave
+        </button>
+      </form>
+      <div class="form-success" id="formSuccess" role="alert" aria-live="polite">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2" aria-hidden="true" style="margin:0 auto var(--space-3)"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        <p style="font-size:var(--text-lg);font-weight:700;color:var(--color-primary);">Message sent! Dave will be in touch soon.</p>
+        <p style="font-size:var(--text-sm);color:var(--color-text-muted);margin-top:var(--space-2);">Or call/text directly: <a href="tel:2089187589" style="color:var(--color-primary);font-weight:600;">208-918-7589</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ─── FOOTER ─────────────────────────────────────────────── -->
+<footer class="site-footer" role="contentinfo">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <svg width="32" height="32" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <circle cx="20" cy="20" r="20" fill="var(--color-primary)"/>
+        <path d="M8 26 Q20 12 32 26" stroke="#fff" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+        <path d="M12 26 L12 20" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+        <path d="M17 26 L16 18" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+        <path d="M22 26 L22 17" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M27 26 L28 19" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+        <line x1="7" y1="26.5" x2="33" y2="26.5" stroke="#ffd966" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <div class="footer-logo-text">
+        DMT Lawn &amp; Landscaping
+        <span>Boise, Idaho · 208-918-7589</span>
+      </div>
+    </div>
+
+    <p class="footer-seo">
+      Boise lawn mower repair &nbsp;·&nbsp; Push mower tune up near me &nbsp;·&nbsp; Weekly lawn mowing Boise &nbsp;·&nbsp; Affordable lawn care Boise &nbsp;·&nbsp; Lawn service Treasure Valley Idaho
+    </p>
+
+    <p class="footer-copy">
+      &copy; 2026 DMT Lawn &amp; Landscaping · Serving Boise and the Treasure Valley · Push mowers only · All prices subject to change after June 15, 2026
+    </p>
+  </div>
+</footer>
+
+<!-- ─── STICKY MOBILE CTA ───────────────────────────────────── -->
+<div class="sticky-cta" role="complementary" aria-label="Mobile call to action">
+  <a href="tel:2089187589">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    Call or Text Dave Now: 208-918-7589
+  </a>
+</div>
+
+<script>
+// ─── Theme Toggle ───────────────────────────────────────────
+(function(){
+  const t = document.querySelector('[data-theme-toggle]');
+  const r = document.documentElement;
+  let d = matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light';
+  r.setAttribute('data-theme', d);
+  function updateIcon(theme) {
+    if (!t) return;
+    t.setAttribute('aria-label', 'Switch to ' + (theme === 'dark' ? 'light' : 'dark') + ' mode');
+    t.innerHTML = theme === 'dark'
+      ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>'
+      : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+  }
+  updateIcon(d);
+  if (t) {
+    t.addEventListener('click', () => {
+      d = d === 'dark' ? 'light' : 'dark';
+      r.setAttribute('data-theme', d);
+      updateIcon(d);
+    });
+  }
+})();
+
+// ─── Contact Form (demo handler) ────────────────────────────
+document.getElementById('contactForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const name = document.getElementById('name').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  const service = document.getElementById('service').value;
+  if (!name || !phone || !service) {
+    alert('Please fill in your name, phone number, and service selection.');
+    return;
+  }
+  this.style.display = 'none';
+  document.getElementById('formSuccess').style.display = 'block';
+});
+</script>
+
+</body>
+</html>
